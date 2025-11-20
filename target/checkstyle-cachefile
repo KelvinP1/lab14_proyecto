@@ -1,4 +1,7 @@
-#Mon Nov 17 19:28:52 PET 2025
-configuration*?=8FE34330917A8ED0E530BDE883DB1E897749A76D
-module-resource*?\:checkstyle-xpath-suppressions.xml=8AA483F49C5B4B8ABAE5FDE3D9933E8A9553E449
-module-resource*?\:checkstyle-suppressions.xml=B5BD151C2E77E524DEF1CD314BA4BC9FB5D857DF
+#Thu Nov 20 11:43:54 PET 2025
+C\:\\Users\\LOQ\\Desktop\\TECSUP\\PROYECTS\\lab14_proyecto-fork\\lab14_proyecto\\src\\main\\java\\com\\tecsup\\labs\\Main.java=1763657010010
+C\:\\Users\\LOQ\\Desktop\\TECSUP\\PROYECTS\\lab14_proyecto-fork\\lab14_proyecto\\src\\main\\java\\com\\tecsup\\labs\\UserRegistrationService.java=1763656754300
+C\:\\Users\\LOQ\\Desktop\\TECSUP\\PROYECTS\\lab14_proyecto-fork\\lab14_proyecto\\src\\main\\java\\com\\tecsup\\labs\\package-info.java=1763656923034
+configuration*?=456631D0A52936BC64F33BD02F2DC7F39215D20A
+module-resource*?\:checkstyle-suppressions.xml=D3FC27C9A72C5B7BC96ACC114D581757B132A378
+module-resource*?\:checkstyle-xpath-suppressions.xml=A916E6F3E4EA0C3ADCA57E026711C415E9231698

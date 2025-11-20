@@ -14,11 +14,19 @@ jobs:
       - name: Checkout del código
         uses: actions/checkout@v4
 
-      - name: Configurar Java
+      - name: Configurar Java 17 (Temurin)
         uses: actions/setup-java@v4
         with:
-          distribution: temurin
-          java-version: "11"
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'maven'
 
-      - name: Compilar y ejecutar análisis estático
+      - name: Compilar y ejecutar análisis estático (Checkstyle)
         run: mvn -B clean verify
+
+      - name: Publicar reporte Checkstyle (artifact)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: checkstyle-report
+          path: "**/target/checkstyle-result.xml"

@@ -1,17 +1,48 @@
 package com.tecsup.labs;
 
-public class Main {
+/**
+ * Clase principal para ejecutar pruebas simples del servicio.
+ */
+public final class Main {
 
-    public static void main(String[] args) {
-        UserRegistrationService service = new UserRegistrationService();
+    /**
+     * Constructor privado para evitar instanciación.
+     */
+    private Main() {
+        throw new UnsupportedOperationException(
+                "Clase Main no debe ser instanciada."
+        );
+    }
 
-        service.registerUser("juan", "123", "juan@correo");
-        System.out.println(service.lastErrorMessage);
+    /**
+     * Método principal.
+     *
+     * @param args argumentos de ejecución
+     */
+    public static void main(final String[] args) {
 
-        service.registerUser(null, "12345678", "correo-sin-arroba");
-        System.out.println(service.lastErrorMessage);
+        UserRegistrationService service =
+                new UserRegistrationService();
 
-        service.registerUser("error", "12345678", "error@correo.com");
-        System.out.println(service.lastErrorMessage);
+        service.registerUser(
+                "juan",
+                "123",
+                "juan@correo.com"
+        );
+        System.out.println(service.getLastErrorMessage());
+
+        service.registerUser(
+                null,
+                "12345678",
+                "correo-malo"
+        );
+        System.out.println(service.getLastErrorMessage());
+
+        service.registerUser(
+                "error",
+                "12345678",
+                "error@correo.com"
+        );
+        System.out.println(service.getLastErrorMessage());
     }
 }

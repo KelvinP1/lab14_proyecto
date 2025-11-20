@@ -3,22 +3,41 @@ package com.tecsup.labs;
 import java.util.ArrayList;
 import java.util.List;
 
-public class UserRegistrationService {
+/**
+ * Servicio para registrar usuarios con validaciones mejoradas.
+ */
+public final class UserRegistrationService {
 
-    public String lastErrorMessage = "";
-    private List users = new ArrayList();
+    /** Último mensaje de error registrado. */
+    private String lastErrorMessage = "";
+
+    /** Lista de usuarios registrados. */
+    private final List<String> users = new ArrayList<>();
+
+    /** Longitud mínima permitida para contraseñas. */
     private static final int MIN_PASSWORD_LENGTH = 8;
 
+    /**
+     * Constructor del servicio.
+     */
     public UserRegistrationService() {
-        System.out.println("Constructor llamado");
-        if (users == null) {
-            users = new ArrayList();
-        }
+        System.out.println("Servicio inicializado");
     }
 
-    public boolean registerUser(String username, String password, String email) {
-        if (username.trim().isEmpty()) {
-            lastErrorMessage = "El nombre de usuario está vacío.";
+    /**
+     * Registra un usuario validando nombre, contraseña y correo.
+     *
+     * @param username nombre de usuario (no null)
+     * @param password contraseña (min 8 caracteres)
+     * @param email correo válido
+     * @return true si se registra correctamente, false en caso contrario
+     */
+    public boolean registerUser(final String username,
+                                final String password,
+                                final String email) {
+
+        if (username == null || username.trim().isEmpty()) {
+            lastErrorMessage = "El nombre de usuario no es válido.";
             return false;
         }
 
@@ -32,18 +51,15 @@ public class UserRegistrationService {
             return false;
         }
 
-        if (password.length() < MIN_PASSWORD_LENGTH) {
-            System.out.println("Advertencia: contraseña corta.");
-        }
-
-        if (!email.contains("@") && !email.contains(".")) {
-            lastErrorMessage = "El correo electrónico no parece válido.";
+        if (email == null || !email.contains("@") || !email.contains(".")) {
+            lastErrorMessage = "El correo electrónico no es válido.";
+            return false;
         }
 
         try {
-            saveUser(username, password, email);
+            saveUser(username);
         } catch (Exception e) {
-            lastErrorMessage = "Error desconocido al guardar el usuario.";
+            lastErrorMessage = "Error al guardar usuario.";
             return false;
         }
 
@@ -51,19 +67,38 @@ public class UserRegistrationService {
         return true;
     }
 
-    private void saveUser(String username, String password, String email) throws Exception {
-        users.add(username);
-        if (username.equals("error")) {
+    /**
+     * Guarda un usuario en memoria.
+     *
+     * @param username nombre del usuario
+     * @throws Exception si el nombre no está permitido
+     */
+    private void saveUser(final String username) throws Exception {
+        if ("error".equals(username)) {
             throw new Exception("Nombre de usuario no permitido.");
         }
+        users.add(username);
     }
 
-    public int x(String s) {
-        if (s == null) return -1;
-        String result = "";
-        for (int i = 0; i < s.length(); i++) {
-            result = result + s.charAt(i);
+    /**
+     * Método que devuelve la longitud de un string.
+     *
+     * @param s cadena
+     * @return longitud o -1 si es null
+     */
+    public int getLength(final String s) {
+        if (s == null) {
+            return -1;
         }
-        return result.length();
+        return s.length();
+    }
+
+    /**
+     * Obtiene el último mensaje de error.
+     *
+     * @return mensaje de error
+     */
+    public String getLastErrorMessage() {
+        return lastErrorMessage;
     }
 }
